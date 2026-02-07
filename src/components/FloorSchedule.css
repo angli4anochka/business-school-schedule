@@ -1,0 +1,398 @@
+.floor-schedule {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-image: url('/src/assets/terra-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 12px;
+}
+
+/* Стили для кнопок редактирования админа */
+.event-item.admin-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.event-content {
+  flex: 1;
+}
+
+.edit-event-btn {
+  background: rgba(0, 212, 255, 0.2);
+  border: 1px solid var(--accent-cyan, #00d4ff);
+  border-radius: 6px;
+  color: var(--accent-cyan, #00d4ff);
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.edit-event-btn:hover {
+  background: var(--accent-cyan, #00d4ff);
+  color: var(--bg-primary, #0a0e27);
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(0, 212, 255, 0.4);
+}
+
+.schedule-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.schedule-header h2 {
+  font-size: 1.8rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.floor-navigation {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.floor-nav-btn {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(74, 144, 226, 0.1));
+  border: 1px solid var(--accent-cyan);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.floor-nav-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(74, 144, 226, 0.2));
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.floor-nav-btn.active {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(74, 144, 226, 0.3));
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.6);
+}
+
+.schedule-table {
+  background-color: rgba(15, 21, 53, 0.15);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(150px, 1fr));
+  background-color: rgba(26, 32, 64, 0.2);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(150px, 1fr));
+  border-bottom: 1px solid var(--border-color);
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.header-cell {
+  padding: 1.2rem 1rem;
+  text-align: center;
+  font-weight: 500;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  border-right: 1px solid var(--border-color);
+}
+
+.header-cell:last-child {
+  border-right: none;
+}
+
+.floor-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid var(--border-color);
+}
+
+.floor-label {
+  background-color: rgba(26, 32, 64, 0.9);
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  padding: 1rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.day-column {
+  border-right: 1px solid var(--border-color);
+}
+
+.day-column:last-child {
+  border-right: none;
+}
+
+.cell {
+  min-height: 120px;
+  padding: 0.5rem;
+  padding-top: 0.5rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  transition: all 0.3s ease;
+}
+
+.cell.has-events {
+  background-color: rgba(10, 14, 39, 0.1);
+}
+
+.empty-cell {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.no-event {
+  color: var(--text-secondary);
+  opacity: 0.3;
+  font-size: 1.5rem;
+}
+
+.cell-events-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.event-item {
+  background-color: rgba(0, 212, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.75rem;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.event-item:hover {
+  background-color: rgba(0, 212, 255, 0.15);
+  border-color: var(--accent-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+}
+
+.event-content {
+  text-align: center;
+  width: 100%;
+}
+
+.event-title {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.event-time {
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+  font-weight: 400;
+}
+
+/* Скрываем мобильную версию на десктопе */
+.mobile-day-section {
+  display: none;
+}
+
+.day-header-mobile {
+  display: none;
+}
+
+.day-column-wrapper {
+  display: contents;
+}
+
+/* Адаптивность для планшетов */
+@media (max-width: 1200px) {
+  .table-header,
+  .table-row {
+    grid-template-columns: repeat(7, minmax(120px, 1fr));
+  }
+
+  .event-title {
+    font-size: 0.85rem;
+  }
+
+  .event-time {
+    font-size: 0.75rem;
+  }
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+  .floor-schedule {
+    padding: 0.5rem;
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Навигация по этажам для мобильной версии */
+  .floor-navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .floor-nav-btn {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+
+  /* Мобильная версия: дни недели вертикально */
+  .schedule-table {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .table-header {
+    display: none; /* Скрываем заголовки колонок */
+  }
+
+  .table-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .day-column-wrapper {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Заголовок дня на всю ширину НАД событиями */
+  .day-header-mobile {
+    display: block;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1rem;
+    background-color: rgba(0, 212, 255, 0.1);
+    border: 1px solid var(--border-color);
+    border-bottom: 2px solid var(--accent-cyan);
+    border-radius: 8px 8px 0 0;
+    text-align: left;
+  }
+
+  .day-column {
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    background-color: rgba(15, 21, 53, 0.3);
+    padding: 1rem;
+  }
+
+  .cell {
+    min-height: auto;
+    padding: 0;
+  }
+
+  /* Скрываем мобильную версию с сеткой */
+  .mobile-day-section {
+    display: none !important;
+  }
+
+  .cell-events-list {
+    gap: 0.75rem;
+  }
+
+  .event-item {
+    padding: 0.75rem;
+    background-color: rgba(0, 212, 255, 0.08);
+  }
+
+  .event-title {
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .event-time {
+    font-size: 0.75rem;
+  }
+
+  .no-event {
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 1rem;
+  }
+}
+
+/* Адаптивность для очень маленьких экранов */
+@media (max-width: 480px) {
+  .floor-schedule {
+    padding: 0.25rem;
+  }
+
+  .floor-navigation {
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .floor-nav-btn {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.75rem;
+    line-height: 1.1;
+  }
+
+  .day-column {
+    padding: 0.75rem;
+  }
+
+  .day-column::before {
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .event-item {
+    padding: 0.6rem;
+  }
+
+  .event-title {
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .event-time {
+    font-size: 0.65rem;
+  }
+}

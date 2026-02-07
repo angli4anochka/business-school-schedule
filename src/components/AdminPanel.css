@@ -1,0 +1,209 @@
+.admin-panel {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.admin-panel.logged-in {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-direction: row;
+}
+
+.add-event-btn {
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, #4caf50, #45a049);
+  border: 1px solid #4caf50;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+  white-space: nowrap;
+}
+
+.add-event-btn:hover {
+  background: linear-gradient(135deg, #45a049, #3d8b40);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid var(--border-color, rgba(0, 212, 255, 0.3));
+  border-radius: 8px;
+  color: var(--accent-cyan, #00d4ff);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.login-btn:hover {
+  background: rgba(0, 212, 255, 0.2);
+  border-color: var(--accent-cyan, #00d4ff);
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.lock-icon {
+  font-size: 1.1rem;
+}
+
+.login-form {
+  background: var(--bg-secondary, #0f1535);
+  border: 1px solid var(--border-color, rgba(0, 212, 255, 0.3));
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  min-width: 280px;
+}
+
+.password-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--bg-tertiary, #1a2040);
+  border: 1px solid var(--border-color, rgba(0, 212, 255, 0.3));
+  border-radius: 8px;
+  color: var(--text-primary, #ffffff);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.password-input:focus {
+  outline: none;
+  border-color: var(--accent-cyan, #00d4ff);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+.password-input::placeholder {
+  color: var(--text-secondary, #b8c5d6);
+  opacity: 0.6;
+}
+
+.login-form-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.submit-btn,
+.cancel-btn {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--accent-cyan, #00d4ff), var(--accent-blue, #4a90e2));
+  color: white;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+}
+
+.cancel-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary, #b8c5d6);
+  border: 1px solid var(--border-color, rgba(0, 212, 255, 0.2));
+}
+
+.cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary, #ffffff);
+}
+
+.error-message {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.admin-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(74, 144, 226, 0.2));
+  border: 1px solid var(--accent-cyan, #00d4ff);
+  border-radius: 8px;
+  color: var(--text-primary, #ffffff);
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.admin-icon {
+  font-size: 1.2rem;
+}
+
+.admin-text {
+  font-size: 0.95rem;
+}
+
+.logout-btn {
+  padding: 0.75rem 1.25rem;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  border-radius: 8px;
+  color: #ff6b6b;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.logout-btn:hover {
+  background: rgba(255, 107, 107, 0.2);
+  border-color: #ff6b6b;
+  transform: translateY(-2px);
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .admin-panel {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .admin-panel.logged-in {
+    flex-direction: column;
+  }
+
+  .login-btn,
+  .admin-badge,
+  .logout-btn,
+  .add-event-btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .login-form {
+    min-width: 240px;
+    padding: 1rem;
+  }
+
+  .admin-icon,
+  .lock-icon {
+    font-size: 1rem;
+  }
+}
