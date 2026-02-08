@@ -5,6 +5,7 @@ import SearchResults from './components/SearchResults'
 import AdminPanel from './components/AdminPanel'
 import EditEventModal from './components/EditEventModal'
 import AddEventModal from './components/AddEventModal'
+import LoginModal from './components/LoginModal'
 import eventsData from './data/events.json'
 import './App.css'
 import SearchBar from "./components/SearchBar.jsx";
@@ -183,17 +184,19 @@ function App() {
     <div className="app">
       <header className="app-header">
         <div className="header-top">
-          <AdminPanel
-            isAdmin={isAdmin}
-            onLogin={handleLogin}
-            onLogout={handleLogout}
-            onAddEvent={() => setIsAddingEvent(true)}
-            showLogin={showLoginPanel}
-          />
+          {isAdmin && (
+            <AdminPanel
+              isAdmin={isAdmin}
+              onLogin={handleLogin}
+              onLogout={handleLogout}
+              onAddEvent={() => setIsAddingEvent(true)}
+              showLogin={showLoginPanel}
+            />
+          )}
           <div className="logo-container">
             <div
               className="logo-circle"
-              onClick={() => !isAdmin && setShowLoginPanel(!showLoginPanel)}
+              onClick={() => !isAdmin && setShowLoginPanel(true)}
               style={{ cursor: !isAdmin ? 'pointer' : 'default' }}
               title={!isAdmin ? 'Нажмите для входа' : ''}
             ></div>
@@ -249,6 +252,13 @@ function App() {
         <AddEventModal
           onClose={() => setIsAddingEvent(false)}
           onAdd={handleAddEvent}
+        />
+      )}
+
+      {showLoginPanel && !isAdmin && (
+        <LoginModal
+          onClose={() => setShowLoginPanel(false)}
+          onLogin={handleLogin}
         />
       )}
     </div>

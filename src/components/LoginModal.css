@@ -1,0 +1,224 @@
+.login-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.login-modal-content {
+  background: linear-gradient(135deg, var(--bg-secondary, #0f1535), var(--bg-tertiary, #1a2040));
+  border: 2px solid var(--border-color, rgba(0, 212, 255, 0.3));
+  border-radius: 16px;
+  padding: 2.5rem;
+  max-width: 450px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 212, 255, 0.2);
+  position: relative;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.login-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary, #b8c5d6);
+  font-size: 2rem;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  line-height: 1;
+}
+
+.login-modal-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary, #ffffff);
+  transform: rotate(90deg);
+}
+
+.login-modal-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-modal-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.login-modal-header h2 {
+  color: var(--text-primary, #ffffff);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.login-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.login-modal-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.login-modal-input-group label {
+  color: var(--text-secondary, #b8c5d6);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.login-modal-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--border-color, rgba(0, 212, 255, 0.2));
+  border-radius: 8px;
+  padding: 1rem;
+  color: var(--text-primary, #ffffff);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.login-modal-input:focus {
+  outline: none;
+  border-color: var(--accent-cyan, #00d4ff);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.login-modal-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.login-modal-error {
+  color: #ff6b6b;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.login-modal-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.login-modal-btn {
+  flex: 1;
+  padding: 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-modal-btn.primary {
+  background: linear-gradient(135deg, var(--accent-cyan, #00d4ff), var(--accent-blue, #4a90e2));
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+.login-modal-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+}
+
+.login-modal-btn.primary:active {
+  transform: translateY(0);
+}
+
+.login-modal-btn.secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary, #b8c5d6);
+  border: 1px solid var(--border-color, rgba(0, 212, 255, 0.2));
+}
+
+.login-modal-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary, #ffffff);
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .login-modal-content {
+    padding: 2rem;
+  }
+
+  .login-modal-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .login-modal-icon {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-modal-content {
+    padding: 1.5rem;
+  }
+
+  .login-modal-buttons {
+    flex-direction: column;
+  }
+
+  .login-modal-btn {
+    width: 100%;
+  }
+}
