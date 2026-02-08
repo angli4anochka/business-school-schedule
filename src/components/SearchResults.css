@@ -139,6 +139,73 @@
   font-style: italic;
 }
 
+/* Карточный вид для мобильных */
+.results-cards {
+  display: none;
+}
+
+.result-card {
+  background: var(--bg-secondary, #0f1535);
+  border: 1px solid var(--border-color, rgba(0, 212, 255, 0.2));
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.result-card-title {
+  color: var(--text-primary, #ffffff);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color, rgba(0, 212, 255, 0.2));
+}
+
+.result-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.result-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-card-label {
+  color: var(--text-secondary, #b8c5d6);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.result-card-value {
+  color: var(--text-primary, #ffffff);
+  font-size: 0.95rem;
+  text-align: right;
+}
+
+.result-card-value.day {
+  color: var(--accent-cyan, #00d4ff);
+  font-weight: 500;
+}
+
+.result-card-value.floor {
+  color: var(--accent-blue, #4a90e2);
+  font-weight: 600;
+}
+
+.result-card-value.time {
+  font-family: 'Courier New', monospace;
+  color: var(--text-secondary, #b8c5d6);
+}
+
+.result-card-value.speaker {
+  font-style: italic;
+  color: var(--text-secondary, #b8c5d6);
+}
+
 /* Мобильная адаптация */
 @media (max-width: 768px) {
   .search-results {
@@ -149,32 +216,14 @@
     font-size: 1.4rem;
   }
 
+  /* Скрываем таблицу на мобильных */
   .results-table-container {
-    border-radius: 8px;
+    display: none;
   }
 
-  .results-table {
-    min-width: 100%;
-    font-size: 0.85rem;
-  }
-
-  .results-table th,
-  .results-table td {
-    padding: 0.8rem 0.5rem;
-  }
-
-  .results-table th {
-    font-size: 0.75rem;
-  }
-
-  /* Делаем таблицу горизонтально прокручиваемой на мобильных */
-  .results-table-container {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .results-table {
-    min-width: 700px;
+  /* Показываем карточки */
+  .results-cards {
+    display: block;
   }
 }
 
@@ -186,5 +235,13 @@
 
   .results-count {
     font-size: 0.9rem;
+  }
+
+  .result-card {
+    padding: 1.25rem;
+  }
+
+  .result-card-title {
+    font-size: 1rem;
   }
 }

@@ -39,30 +39,60 @@ const SearchResults = ({ events, searchTerm, onClearSearch }) => {
           <p className="no-results-hint">Попробуйте изменить поисковый запрос</p>
         </div>
       ) : (
-        <div className="results-table-container">
-          <table className="results-table">
-            <thead>
-              <tr>
-                <th>Название школы</th>
-                <th>День недели</th>
-                <th>Этаж</th>
-                <th>Время</th>
-                <th>Спикер</th>
-              </tr>
-            </thead>
-            <tbody>
-              {events.map((event) => (
-                <tr key={event.id}>
-                  <td className="school-name">{event.title}</td>
-                  <td className="day-name">{DAYS_MAP[event.dayOfWeek]}</td>
-                  <td className="floor-number">{event.floor} этаж</td>
-                  <td className="time-slot">{formatTime(event)}</td>
-                  <td className="speaker-name">{event.speaker || '—'}</td>
+        <>
+          {/* Табличный вид для десктопа */}
+          <div className="results-table-container">
+            <table className="results-table">
+              <thead>
+                <tr>
+                  <th>Название школы</th>
+                  <th>День недели</th>
+                  <th>Этаж</th>
+                  <th>Время</th>
+                  <th>Спикер</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {events.map((event) => (
+                  <tr key={event.id}>
+                    <td className="school-name">{event.title}</td>
+                    <td className="day-name">{DAYS_MAP[event.dayOfWeek]}</td>
+                    <td className="floor-number">{event.floor} этаж</td>
+                    <td className="time-slot">{formatTime(event)}</td>
+                    <td className="speaker-name">{event.speaker || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Карточный вид для мобильных */}
+          <div className="results-cards">
+            {events.map((event) => (
+              <div key={event.id} className="result-card">
+                <div className="result-card-title">{event.title}</div>
+                <div className="result-card-info">
+                  <div className="result-card-row">
+                    <span className="result-card-label">День недели:</span>
+                    <span className="result-card-value day">{DAYS_MAP[event.dayOfWeek]}</span>
+                  </div>
+                  <div className="result-card-row">
+                    <span className="result-card-label">Этаж:</span>
+                    <span className="result-card-value floor">{event.floor} этаж</span>
+                  </div>
+                  <div className="result-card-row">
+                    <span className="result-card-label">Время:</span>
+                    <span className="result-card-value time">{formatTime(event)}</span>
+                  </div>
+                  <div className="result-card-row">
+                    <span className="result-card-label">Спикер:</span>
+                    <span className="result-card-value speaker">{event.speaker || '—'}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
       )}
     </div>
   )
